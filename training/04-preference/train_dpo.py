@@ -8,12 +8,17 @@ and the training loop. The adapter from chapter 2 is the usual starting
 point, because preference tuning is the third round and instruction
 tuning is the second.
 
-It needs a GPU and is not run in CI. --cpu runs it with no card, slowly,
-for watching it work once. One step on sixteen pairs took fifty nine
-minutes that way, about three and a half times a step of chapter 2,
-because a preference step runs both the model and the frozen reference.
-That one step reported a loss of 0.6914, which is the 0.693 chapter 20
-opens with, measured on a real model rather than on the demo.
+It needs a GPU and is not run in CI. Sixty four pairs on a Radeon RX
+7800 XT took ten seconds, and the run moved every number chapter 20
+predicts. Loss fell from 0.693 to 0.6306, the chosen answers rose by
+0.074, the rejected ones fell by 0.060, and 72 percent of the pairs
+came out ordered the right way round after a single epoch.
+
+--cpu runs it with no card. That took fifty nine minutes for one step,
+so only the first of the four finished, and one step leaves every
+reward at zero because the adapter starts at zero and the model is
+still identical to the reference. It is for watching the machinery
+turn over, not for reading numbers off.
 
     pip install "agentpath-kit[training]"
     python train_dpo.py pairs.jsonl --model adapter-merged --output dpo-adapter

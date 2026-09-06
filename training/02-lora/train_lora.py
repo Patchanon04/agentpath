@@ -6,9 +6,11 @@ grid of an open model, on the chat file chapter 1 wrote, using the
 libraries everybody uses for it. peft adds the adapters, trl runs the
 training loop, transformers holds the model.
 
-It needs a GPU with about eight gigabytes for the half billion
-parameter model it defaults to, and it is not run in CI. On a card
-rented by the hour it finishes in minutes. Install the extras first.
+It needs a GPU and is not run in CI. Measured on a Radeon RX 7800 XT,
+the default half billion parameter model holds 2.1 gigabytes of the
+card and the sixty five example file trains in twelve seconds, so the
+card you already own is very likely enough to follow this chapter and
+the three after it. Install the extras first.
 
     pip install "agentpath-kit[training]"
     python train_lora.py clean.jsonl --output adapter
@@ -20,8 +22,9 @@ chapter 18 counts what it costs. merge_and_save folds it into the base
 model for serving, which is the merge function of lora.py at full size.
 
 --cpu runs it with no card at all. The same sixty five example file took
-an hour and eleven minutes that way against minutes on a rented card, so
-it is for watching the thing work once rather than for training anything.
+an hour and eleven minutes that way against twelve seconds on the card,
+so it is for watching the thing work once rather than for training
+anything.
 """
 import argparse
 

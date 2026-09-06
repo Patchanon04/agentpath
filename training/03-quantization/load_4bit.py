@@ -8,8 +8,29 @@ top and runs chapter 2's training, which is QLoRA. The base stays at
 four bits and frozen, the adapters are trained at sixteen, and a model
 that needed a twenty gigabyte card fits in ten.
 
-It needs an NVIDIA GPU and the bitsandbytes library, which is easier
-to install on Linux than on Windows, and it is not run in CI.
+It needs a GPU and the bitsandbytes library, and it is not run in CI.
+bitsandbytes was an NVIDIA only library for years and much of what is
+written about it still says so. It is not true now. Run on a Radeon
+RX 7800 XT under ROCm, four bit loading and QLoRA on top both work.
+Linux is still the easier install, and on Windows the way in is WSL.
+Three things bite there. Set HSA_ENABLE_DXG_DETECTION=1, because WSL
+reaches the card through /dev/dxg rather than the /dev/kfd a normal
+Linux uses. Point LD_PRELOAD at the ROCm install's own
+libhsa-runtime64.so.1, because the one inside the torch wheel only
+knows /dev/kfd. Both are one line each, and after them the card works
+like any other.
+
+Measured on the half billion parameter model, which is small enough to
+check quickly, four bits holds it in 0.4 GB against 0.9 GB at sixteen.
+Training tells a plainer story. Peak memory fell from 2.0 GB to 1.5 GB,
+a quarter rather than the better than half the weights suggest, because
+on a model this small the weights are only part of what training holds
+and the activations and optimizer state do not shrink with them. The
+saving approaches the weight figure as the model grows, which is why
+QLoRA is a large model technique. It also ran in twenty three seconds
+against twelve for plain LoRA on the same data, since every grid is
+unpacked on the way into each multiply and gradient checkpointing
+recomputes activations instead of storing them.
 
     pip install "agentpath-kit[training]" bitsandbytes
     python load_4bit.py --model Qwen/Qwen2.5-7B-Instruct

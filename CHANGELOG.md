@@ -178,8 +178,20 @@ claim did not survive the measurement. The adapter is 8.8 million numbers and
 launch.py prints the numbers chapter 21 quotes. train_dpo.py runs too, one
 step in fifty nine minutes on the CPU, and it reported a loss of 0.6914,
 which is the 0.693 chapter 20 opens with, measured on a real model instead
-of on the three pair demo. load_4bit.py is still unverified, because four
-bit through bitsandbytes needs an NVIDIA card.
+of on the three pair demo.
+
+Then all five ran on a card, a Radeon RX 7800 XT under ROCm in WSL, which
+settled four claims that had been written from reading rather than from
+running. bitsandbytes is no longer NVIDIA only, so load_4bit.py works and
+chapter 19 no longer says a reader needs an NVIDIA card. LoRA holds 2.1
+gigabytes and trains the sixty five examples in twelve seconds, not the
+eight gigabytes and few minutes the docstring claimed, so the chapter now
+says a gaming card is enough. DPO on sixty four pairs takes ten seconds
+and moves every number chapter 20 predicts, loss 0.693 to 0.6306 and 72
+percent of pairs ordered right. QLoRA saves less than the weights suggest,
+2.0 gigabytes down to 1.5 rather than better than half, because on a small
+model the activations and optimizer state do not shrink with the weights,
+and chapter 19 now says so and says the saving grows with the model.
 
 ## 1.0.6
 
