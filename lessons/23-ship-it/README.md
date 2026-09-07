@@ -352,7 +352,7 @@ Here is the whole thing.
 # sklearn, and it leaves the import, the command and the environment
 # variables alone.
 name = "agentpath-kit"
-version = "1.0.6"
+version = "1.0.7"
 description = "Learn how AI agents actually work by building a real one, from a single LLM call to a full agent harness."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -430,7 +430,7 @@ arbitrary source.
 it must be unique across the whole of the Python Package Index. Section 5 is
 about that being harder than it sounds.
 
-`version` was `1.0.0` when part 4 shipped and reads `1.0.6` today after six
+`version` was `1.0.0` when part 4 shipped and reads `1.0.7` today after seven
 patch releases, and the first three numbers follow the course rather than the
 calendar. The design document made one part equal one release, so part 1 shipped
 as `0.1.0`, part 2 as `0.2.0`, part 3 as `0.3.0`, and part 4, which is the part
@@ -461,7 +461,7 @@ from it. Here is the top of the metadata from the wheel this chapter built.
 ```text
 Metadata-Version: 2.5
 Name: agentpath-kit
-Version: 1.0.6
+Version: 1.0.7
 Summary: Learn how AI agents actually work by building a real one, from a single LLM call to a full agent harness.
 Project-URL: Homepage, https://github.com/Patchanon04/agentpath
 Project-URL: Changelog, https://github.com/Patchanon04/agentpath/blob/main/CHANGELOG.md

@@ -27,7 +27,7 @@ test runner ถามว่าตั้งค่าไว้ยังไง
 # sklearn, and it leaves the import, the command and the environment
 # variables alone.
 name = "agentpath-kit"
-version = "1.0.6"
+version = "1.0.7"
 description = "Learn how AI agents actually work by building a real one, from a single LLM call to a full agent harness."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -174,7 +174,7 @@ dependency ที่คุณใช้แต่ไม่เคยประกา
 
 ```bash
 python -m venv fresh
-./fresh/bin/pip install dist/agentpath_kit-1.0.6-py3-none-any.whl
+./fresh/bin/pip install dist/agentpath_kit-1.0.7-py3-none-any.whl
 ./fresh/bin/agentpath --help
 ```
 
@@ -182,7 +182,7 @@ python -m venv fresh
 
 ```powershell
 python -m venv fresh
-.\fresh\Scripts\pip install dist\agentpath_kit-1.0.6-py3-none-any.whl
+.\fresh\Scripts\pip install dist\agentpath_kit-1.0.7-py3-none-any.whl
 .\fresh\Scripts\agentpath --help
 ```
 

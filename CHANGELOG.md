@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.7
 
 A foundations track, for the reader who does not yet know what a token
 is. Seven folders in foundations/ and seven chapters as part 0 of the
@@ -107,8 +107,8 @@ quotes pyproject whole, shows them.
 Two small changes reach the package. The MCP client tells the server the
 real package version rather than a fixed 1.0.0, and a comment in the agent
 loop and a docstring in the MCP client now say what the code does. Nothing
-else in this section touches src/agentpath, and no release has been cut, so
-the wheel on PyPI is still 1.0.6.
+else in this section touches src/agentpath, and the wheel on PyPI carries
+these two changes as 1.0.7.
 
 The book is a book. book/build_book.py turns the twenty eight chapters into
 one 354 page volume, 170 by 240 mm, with a cover, a contents page whose
